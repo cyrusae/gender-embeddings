@@ -13,10 +13,10 @@ EXT=$(cd "$(dirname "$0")/../external" && pwd)
 mkdir -p "$STORE/muse/dictionaries" "$STORE/fasttext_cc"
 get() { curl -sSfL --retry 5 -C - -o "$2" "$1"; echo "got $(basename "$2") $(du -h "$2" | cut -f1)"; }
 
-for l in en es fr de; do
+for l in en es fr de it; do
   get "https://dl.fbaipublicfiles.com/arrival/vectors/wiki.multi.$l.vec" "$STORE/muse/wiki.multi.$l.vec"
 done
-for d in en-es es-en es-fr en-fr fr-en; do
+for d in en-es es-en es-fr en-fr fr-en en-it it-en; do
   get "https://dl.fbaipublicfiles.com/arrival/dictionaries/$d.txt" "$STORE/muse/dictionaries/$d.txt"
   get "https://dl.fbaipublicfiles.com/arrival/dictionaries/$d.5000-6500.txt" "$STORE/muse/dictionaries/$d.5000-6500.txt"
 done
@@ -33,7 +33,7 @@ shasum -a 256 "$STORE"/muse/*.vec "$STORE"/muse/dictionaries/*.txt "$STORE"/fast
 # The store path is made absolute so the links resolve from any working directory.
 ABS=$(cd "$STORE" && pwd)
 Z="$EXT/Bias_in_Gendered_Languages"; mkdir -p "$Z/data"
-for l in en es fr de; do ln -sf "$ABS/muse/wiki.multi.$l.vec" "$Z/data/wiki.multi.$l.vec.txt"; done
+for l in en es fr de it; do ln -sf "$ABS/muse/wiki.multi.$l.vec" "$Z/data/wiki.multi.$l.vec.txt"; done
 for d in en-es es-en es-fr; do ln -sf "$ABS/muse/dictionaries/$d.txt" "$Z/$d.txt"; done
 G="$EXT/GG_Disentangling/data/embeddings"; mkdir -p "$G"
 for l in es fr de it pl en; do ln -sf "$ABS/fasttext_cc/cc.$l.300.vec" "$G/cc.$l.300.vec"; done

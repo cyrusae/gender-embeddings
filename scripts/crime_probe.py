@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from c1_run import EN_F, EN_M
-from zhou_shift import attributes, Z
+from zhou_shift import S7, Z, anchor_frame, attributes, zhou_defs, zhou_occ_lines
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOOR, N_BOOT = 8, 10_000
@@ -98,15 +98,15 @@ def run(E, w2i, AM, AF, sets, tag, n=N_BOOT):
 
 
 def main(lang):
-    out = ROOT / f"results/crime_probe_{lang}"
+    out = ROOT / (f"results/crime_probe_{lang}" + ("_s7" if S7 else ""))
     out.mkdir(parents=True, exist_ok=True)
     E, w2i = load(Z / f"data/wiki.multi.{lang}.vec.txt", 200_000)
     en, en_w2i = load(Z / "data/wiki.multi.en.vec.txt", 200_000)
-    defs = json.load(open(Z / f"{lang.upper()}_definitional_pairs.json"))
+    defs = zhou_defs(lang)
     am, af = attributes(lang, defs)
-    occ = {w for line in open(Z / f"{lang.upper()}_occupation_words_with_EN_translations")
+    occ = {w for line in zhou_occ_lines(lang)
            for w in line.rstrip("\n").split("\t")[:2]}  # fmt: skip
-    ref = pd.read_csv(ROOT / f"data/zero_ref_{lang}_frozen_v1.csv")
+    ref = anchor_frame(ROOT, lang)
     ref = ref[ref["lemma"].map(lambda w: w2i.get(w, 10**9) < 50_000) & ~ref["lemma"].isin(occ | set(am) | set(af))]
     crime_all = pd.read_csv(ROOT / f"data/crime_{lang}_frozen_v1.csv")
     crime_all = crime_all[crime_all["lemma"].isin(w2i)]
