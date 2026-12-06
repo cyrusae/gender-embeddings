@@ -124,6 +124,8 @@ packages for each script are in its docstring. `pyproject.toml` lists the union.
 | `wordpair_cues` | `scripts/wordpair_cues.py` | cues built by `wp_cues_build.py`, `wp_cues_extras.py`; frozen `data/wp_cues_frozen_v1.csv` |
 | `wordpair_persons` | `scripts/wordpair_persons.py`, `scripts/wordpair_persons_extra.py` | nouns built by `wp_persons_build.py`, `wp_persons_flags.py`, `wp_persons_freeze.py` |
 | `persons_zero_point` | `scripts/persons_zero_point.py` | |
+| `*_s7` (Spanish/French, exploratory) | the anchor-based scripts with `ANCHORS_S7=1` | flags `data/s7_glasgow_conflict_{es,fr}_exploratory.csv`; see `results/S7_ES_FR_README.md` |
+| Paper B appendices C–D (markdown) | `scripts/paperB_appendix_lists.py`, `scripts/paperB_appendix_results.py` | write to `drafts/` |
 | Italian arm (`*_it`, `*_it_s7`, `wordpair_plurals_it_50k`) | the same scripts with `PERSONS_LANG=it` (persons, persons_extra, persons_zero_point), `B_LANGS=it` (common_gender_check, wordpair_plurals[_counts], wordpair_persons_counts, stereo_probe, english_default[_attr]) or `crime_probe.py it`; `ANCHORS_S7=1` for `_s7`; `PLURALS_VOCAB=50000` for `_50k` | `docs/persons-it-prereg.md` (results table at the end); lists frozen by `it_freeze.py`, `stereo_misersky_freeze.py` (`STEREO_LANGS=it`), `it_plurals_build.py`; candidates by `wp_persons_it_build.py`, `wp_cues_build.py` (`CUE_LANGS=it`), `it_anchors_build.py`, `stereo_misersky_build.py`, `crime_it_build.py` |
 | `persons_genmasc` | `scripts/persons_genmasc.py` | plurals from `wp_persons_plurals.py`; `vocab50k/` = same script with `nmax=50_000` (sensitivity) |
 | `attrfix_sensitivity` | affected scripts with the corrected lists (now the default) | see its README |
