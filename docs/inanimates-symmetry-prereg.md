@@ -1,6 +1,6 @@
 # Paper C: do masculine and feminine objects sit symmetrically around neutral? (pre-registration)
 
-*Status: **DRAFT 2026-12-21**, for PI review. Nothing scored. Plan: `docs/paperC-plan-2026-12.md`
+*Status: **ADOPTED 2026-12-21** (adoption record at the end). Nothing scored. Plan: `docs/paperC-plan-2026-12.md`
 (PI 2026-12-06: do the symmetry analysis).*
 
 ## Question
@@ -51,3 +51,65 @@ the result describes the space, not speakers.
 1. Equivalence margin $m$: 10% of $\Delta$ (proposed)?
 2. Mitigated spaces descriptive only (proposed)?
 3. Adopt.
+
+## Adoption record (2026-12-21)
+
+- PI: adopted as written, with the two proposals: equivalence margin $m$ = 10% of $\Delta$; mitigated
+  spaces descriptive only (reasons given to the PI: mitigation is C1's question, not symmetry's; verdicts
+  on three more spaces per language would multiply tests without a hypothesis; Shift/Hybrid exist only
+  for Spanish and French, so the replication structure would not hold).
+- Italian nouns: `data/inanimates_it_frozen_v1.csv` (sha256 7a289d3d62fe1500…).
+- Scoring script to be committed before any score.
+
+## Implementation notes (2026-12-21, before any score; `scripts/inanimates_symmetry.py`)
+
+1. **Sign.** The formula above has its two terms swapped relative to the stated convention (negative =
+   feminine further, as MWEAT-0). The convention is followed: $A = \overline{|lean(m) - c|} -
+   \overline{|lean(f) - c|}$. Verdicts do not depend on this (labels follow the sign).
+2. **Symmetric** = the 97.5th percentile of $A - |m|$ below 0 and the 2.5th percentile of $A + |m|$ above
+   0, $m$ from the same draw (the rule used for G ± M_s/2 in the generic-masculine study).
+3. **Inanimate-anchor robustness.** In every language the inanimate anchors were sampled from the test
+   lists (ES 1,000 + 999, FR 2,904, IT 4,404), so removing test nouns from the anchors leaves none. The
+   check removes the anchors from the test nouns instead (zero point from the anchors; test = the rest).
+4. **Lean** as MWEAT-0: raw dot products (`zhou_zero_point.Setup`). Frequency matching: greedy nearest
+   Zipf without replacement, the smaller gender in descending Zipf order.
+5. **Mitigated spaces (descriptive)** are not in this script; to follow.
+6. **Overlap check.** The check that no test noun is a person anchor found one: Spanish *eminencia*
+   (strict epicene anchor, "Your Eminence"; C1 noun, "prominence"). It is left out of the test set for this
+   analysis (frozen lists unchanged); flagged for the PI.
+
+## Results (2026-12-21; `results/inanimates_symmetry/`)
+
+Native attribute words, 50k, strict epicene zero point (primary); $A$ = masculine − feminine distance
+from neutral, negative = feminine further.
+
+| | Pairs | $A$ [95% CI] | Margin $m$ (10% of Δ) | Verdict |
+|---|---|---|---|---|
+| **Spanish (primary)** | 1,002 | 0.0007 [−0.0082, 0.0091] | 0.0029 | **inconclusive** |
+| French (replication) | 1,483 | −0.0012 [−0.0073, 0.0052] | 0.0024 | inconclusive |
+| Italian (replication) | 2,217 | 0.0029 [−0.0048, 0.0113] | 0.0035 | inconclusive |
+
+**Reading.** No asymmetry is shown in any language: every interval includes 0, and the point estimates
+are tiny next to the masculine–feminine gap (Δ ≈ 0.024–0.035). But symmetry is not shown either: the
+pre-registered margin (10% of Δ, about ±0.003) is narrower than the intervals (about ±0.008), so the
+equivalence test cannot pass at this precision. English attribute words, the 200k vocabulary, Italian
+without loans and Italian S7 anchors: all inconclusive, same picture.
+
+The inanimate-anchor check is degenerate: because the anchors were sampled from the 50k test nouns,
+removing them leaves 3 Spanish, 31 French and 70 Italian pairs. Its verdicts ("feminine further" in
+Spanish on 3 pairs; "masculine further" in French, native, on 31) are not interpretable and should not be
+reported as findings.
+
+The prereg stated no predictions for this analysis.
+
+## After the results (2026-12-21; PI)
+
+- PI accepted leaving *eminencia* out of the test set.
+- PI, in retrospect: the 10% margin was too slim to be met at this precision; not changeable now.
+  **Post hoc, descriptive only (not a verdict):** the largest asymmetry the 95% intervals still allow,
+  as a share of the masculine–feminine gap Δ (native attributes): Spanish 31%, French 30%, Italian 32%.
+  So the data rule out an asymmetry larger than about a third of Δ in each language, in either direction.
+  (English attributes: 36%, 69%, 43%; Δ is much smaller with English words.)
+- Mitigated spaces (descriptive): **not run** (PI, 2026-12-21: skip). Reasons: the primary test is already
+  inconclusive and mitigation shrinks leans and the margin together; Shift/Hybrid exist only for ES/FR; the
+  Omrani arm would need new notebook runs dumping the anchors. Reported as a planned analysis not carried out.

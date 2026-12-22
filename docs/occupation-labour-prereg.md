@@ -1,6 +1,6 @@
 # Does occupational intrusion track workforce gender composition? (pre-registration)
 
-*Status: **DRAFT 2026-12-21**, for PI review. Nothing has been scored for this question: the per-noun
+*Status: **ADOPTED 2026-12-21** (adoption record at the end). Nothing has been scored for this question: the per-noun
 intrusion values it uses already exist (paper B person-noun studies), but they have never been joined to
 labour statistics. Plan: `docs/paperB-labour-plan-2026-12.md`.*
 
@@ -58,3 +58,61 @@ mean intrusion near 0, as in the mechanism study.
 2. French own-workforce mapping: only ~12 of 41 French occupations match a PCS title by word; the rest
    would need proposals reviewed against French titles (glossed). Do it, or BLS only for French?
 3. Floor 25 per language (proposed).
+
+## PI decisions so far (2026-12-21)
+
+- Prereg accepted otherwise ("looks good"); floor 25 stands.
+- **BLS primary; French own-workforce (INSEE) secondary**: do it. INSEE regional files downloaded and
+  aggregated (`scripts/insee_prof_sex_table.py` → `data/insee_prof_sex_2021.csv`: 486 codes, 27.96 M
+  employed, 48.4% women; all regions except Mayotte, which the census individual files do not cover).
+  Mapping proposal `data/occupation_mapping_fr_v0.csv` (`scripts/occupation_mapping_fr_build.py`):
+  26 of 41 French occupations mapped (7 by word, 19 Claude proposals by meaning), 15 unmapped; awaits
+  PI review. With 26 the French secondary is just above the floor of 20 stated above.
+- BLS mapping: PI comments on coauthor, hotelier, deputy, governor, académico, presenter, executive,
+  administrator, painter, worker, psychologist, designer; Claude's proposals in reply (pooling
+  coauthor with author; designer pooled over the designer rows with published shares; deputy,
+  governor, presenter, administrator, painter, worker unmapped; French *dessinateur* unmapped for BLS).
+  Not applied until the PI confirms.
+
+## Adoption record (2026-12-21)
+
+- PI adopted the prereg; BLS primary, French own-workforce (INSEE) secondary; floor 25 (primary),
+  20 (French secondary).
+- BLS mapping `data/occupation_mapping_b_v1.csv` (sha256 9ec9a30f50dda6a5…; `scripts/occupation_mapping_b_pi.py`
+  applies the PI's decisions to v0): coauthor → Writers and authors; worker → whole workforce, as
+  employee; designer pooled over graphic, interior and other designers (54.6%); deputy, governor,
+  presenter, administrator, painter and French *dessinateur* unmapped; all other rows as proposed.
+  Mapped: Spanish 94 of 115, French 34 of 41, Italian 41 of 50.
+- French mapping `data/occupation_mapping_fr_v1.csv` (sha256 2ad6f8b371229c47…): all proposals accepted;
+  *ouvrier* and *employé* → the whole French workforce (48.4%), as for BLS. Mapped 28 of 41.
+  Shares from `data/insee_prof_sex_2021.csv` (sha256 a02d84e098bd9710…).
+- Scoring script to be committed before any score.
+
+## Results (2026-12-21; `results/occupation_labour/`, script 1023ab5, reporting fix 2nd commit)
+
+Standardised β (95% bootstrap interval), $I \sim R + H + S$:
+
+| | n | $S$ (share of men) | $R$ (frequency ratio) | $H$ | Verdict |
+|---|---|---|---|---|---|
+| **Spanish, BLS (primary)** | 94 | 0.157 [−0.040, 0.339] | 0.432 [0.240, 0.589] | 0.057 [−0.147, 0.255] | **not shown** |
+| French, BLS (replication) | 34 | 0.508 [0.169, 0.768] | 0.389 [0.048, 0.700] | −0.087 [−0.346, 0.187] | tracks workforce composition |
+| Italian, BLS (replication) | 41 | 0.058 [−0.213, 0.331] | 0.564 [0.378, 0.743] | 0.284 [0.014, 0.563] | not shown |
+| French, INSEE (secondary) | 28 | 0.347 [−0.039, 0.647] | 0.409 [−0.032, 0.764] | −0.010 [−0.406, 0.370] | not shown (dropping *director*, *lawyer* or *swimmer* would make it "tracks") |
+| Pooled summary (gloss clusters) | 169 | 0.212 [0.031, 0.371] | 0.496 [0.326, 0.632] | 0.079 [−0.085, 0.244] | (no verdict) |
+
+**Reading.** The primary Spanish test does not show that intrusion tracks the US workforce share
+(same sign as before, smaller: 0.16 vs ≈ 0.30 on Zhou's 54 occupations). French does; Italian does not.
+The pooled estimate is positive (0.21) with an interval just above 0, which the prereg says to report
+alongside the Spanish verdict since they disagree. In every language the frequency ratio $R$ (how much
+rarer the feminine form is) is the strongest predictor. Robustness: without parent-group shares, Spanish
+0.128 [−0.094, 0.328], French BLS 0.612 [0.276, 0.898]; adding Glasgow GEND (rated subsets, 16–48
+occupations) leaves neither term clear. Female-dominated occupations (≥ 60% women) still show intrusion
+in Spanish, 0.270 [0.093, 0.440] (18 occupations), against the prediction of "near 0"; Italian 0.231
+[−0.042, 0.484] (9), French −0.059 (8).
+
+Predictions: Spanish β ≈ 0.3 with interval above 0 — **wrong**; French/Italian same sign — held (both
+positive); female-dominated near 0 — wrong for Spanish.
+
+Reporting fix after the first run: the "without parent-group shares" robustness was also applied to
+the INSEE analysis, where the flag (a BLS property) does not apply; restricted to BLS and rerun (no
+other number changed).

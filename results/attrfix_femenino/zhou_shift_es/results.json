@@ -1,0 +1,29 @@
+{
+ "n_nouns_in_vocab": [
+  3371,
+  4322
+ ],
+ "n_occupation_pairs": 58,
+ "cos_pca_grammatical_svc": 0.3885095526907955,
+ "cos_pca_grammatical_lda": 0.3766962547993234,
+ "original": [
+  1.9188656110796116,
+  0.0,
+  0.061
+ ],
+ "shift_ori_svc": [
+  2.1126381924398405,
+  0.033,
+  0.034
+ ],
+ "shift_ori_lda": [
+  2.168372294657604,
+  0.002,
+  0.03
+ ],
+ "shift_ori_pca_unorthogonalised": [
+  1.698362667972983,
+  0.0,
+  0.09
+ ]
+}

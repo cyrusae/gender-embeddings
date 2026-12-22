@@ -7,6 +7,8 @@ README.
 
 ## Where things stand
 
+**Update 2026-12-22.** The corrected Spanish attribute list now restores Project Implicit's *femenino* (decisions 2026-12-21; *femenina* kept as a sensitivity: `results/attrfix_femenino/`, `results/femenina_sensitivity/`). New: labour test results (`occupation-labour-prereg.md`), Italian inanimates ValNorm and Omrani arm (`inanimates-it-prereg.md`), inanimate symmetry (`inanimates-symmetry-prereg.md`), Omrani Spanish attribute variants (`results/gg_attrfix_es/`), Italian 6 + 6 attribute sensitivity (`results/it_attr6_sensitivity/`). Corrections: paper B crime results now use the corrected lists; the earlier French S7 crime "flip" was the list correction (`results/S7_ES_FR_README.md`).
+
 **Update 2026-12-21.** Three papers: A (Zhou et al. reanalysis; released separately as `zhou-embeddings-replication`), B (person nouns: which carry the masculine default and why; Spanish, French and Italian), C (inanimates; Italian arm and a symmetry analysis planned: `docs/paperC-plan-2026-12.md`). This repository is the interim release for B and C. New since 2026-11-19: the Italian arm of B, person-noun plurals, a corrected Spanish generic-masculine run, hubness/CSLS checks for French and Italian, and draft plans for a labour-composition test (`docs/paperB-labour-plan-2026-12.md`). The paragraphs below are the earlier state.
 
 **The project.** Two papers grow out of one question (does Zhou et al.'s bias mitigation keep the
