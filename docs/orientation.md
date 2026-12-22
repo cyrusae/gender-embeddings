@@ -7,6 +7,8 @@ README.
 
 ## Where things stand
 
+**Update 2026-12-21.** Three papers: A (Zhou et al. reanalysis; released separately as `zhou-embeddings-replication`), B (person nouns: which carry the masculine default and why; Spanish, French and Italian), C (inanimates; Italian arm and a symmetry analysis planned: `docs/paperC-plan-2026-12.md`). This repository is the interim release for B and C. New since 2026-11-19: the Italian arm of B, person-noun plurals, a corrected Spanish generic-masculine run, hubness/CSLS checks for French and Italian, and draft plans for a labour-composition test (`docs/paperB-labour-plan-2026-12.md`). The paragraphs below are the earlier state.
+
 **The project.** Two papers grow out of one question (does Zhou et al.'s bias mitigation keep the
 grammatical gender of inanimate nouns?): (1) a reanalysis of Zhou et al. 2019, (2) the inanimate-noun
 findings.
@@ -67,6 +69,14 @@ they are released.
 | Person-noun zero point (ES) | `persons-zero-point-prereg.md` | inconclusive, groups not distinguishable |
 | Person-noun generic masculine (ES) | `persons-genmasc-prereg.md` | occupations supported, persons inconclusive (unstable with vocabulary) |
 | French person-noun replication | `persons-fr-prereg.md` | occupation-specific intrusion replicates (−0.23); zero point and generic masculine inconclusive |
+| English default (Q1–Q3 + addendum A) | `english-default-prereg.md` | Q1 depends on attribute words; Q2 ES only; Q3 occupations beyond English lean |
+| Plurals (four forms, plural cues) | `wordpair-plurals-prereg.md` | ES intrusion present either number (0.28) and with plural cues (0.37); FR inconclusive |
+| Stereotype probe (Misersky ratings) | `stereotype-probe-prereg.md` | tracked ES −0.022, FR −0.021 |
+| Italian arm of paper B (all of the above but ED-Q1 and genmasc Δρ) | `persons-it-prereg.md` | occupation default replicates (−0.29); stereotype probe weaker (native not shown); crime inconclusive |
+| S7 Glasgow-conflict anchors, ES/FR (exploratory) | `results/S7_ES_FR_README.md` | no primary verdict changes except FR crime lean → male-leaning |
+| Person-noun plurals (ES/FR/IT) | `persons-plurals-prereg.md` | ES: occupations intrude more in plurals too; persons show plural-cue intrusion (ES, IT); FR/IT replicate partly |
+| Generic masculine (ES), corrected forms | `results/persons_genmasc_fix/README.md` | *jefas/secretarias* fixed; no verdict changes; primary for paper B |
+| Hubness/CSLS, FR and IT (exploratory) | `results/hub_csls_check_fr/README.md` | occupation-specific gap survives CSLS in all three languages |
 
 Reproductions without a prereg: `scripts/zhou_shift.py`, `zhou_hybrid.py`, `zhou_figures.py`,
 `zhou_sec43_44.py`, `zhou_wordpair.py`, `repro_es.py`, `word_similarity_es.py`; the Shift identity is
