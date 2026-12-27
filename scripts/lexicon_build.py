@@ -1,7 +1,7 @@
 """Vendored copy of the research monorepo's lexicon builder (cyrusae/gender, src/gbleed/lexicon.py,
 copied 2026-11-28; only the import of the storage-path helper changed). Rebuilds data/lexicon/{es,fr}_nouns.csv:
 
-    uv run --with pandas,tqdm,nltk,wordfreq python scripts/lexicon_build.py es fr
+    uv run --with pandas,tqdm,nltk,wordfreq==3.1.1 python scripts/lexicon_build.py es fr
 
 Dump hashes and dates of the shipped lexicons are in data/lexicon/metadata.json; a newer kaikki.org dump
 will give a slightly different lexicon (Wiktionary keeps changing).
