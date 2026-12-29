@@ -82,7 +82,7 @@ translation), after accounting for grammatical gender and frequency? (`gvalnorm-
 ## 5. Side findings about the noun lists
 
 - **Zhou's "inanimate" list** is not really a list of inanimate singular nouns: about 40% of
-  entries aren't singular nouns, about 9% are animate (*mujer*), 860 words are under both
+  entries aren't singular nouns, about 9% are animate (*mujer*), 430 words are under both
   genders, and 18 *el agua*-type feminines are labelled masculine (tagger-derived labels; Z5, Z9).
   12 of the 16 Spanish gender attribute words are in it (Z12), so applying Eq. 2 to their list
   also edits the yardstick.
